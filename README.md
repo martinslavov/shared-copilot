@@ -43,6 +43,18 @@ git submodule add https://github.com/martinslavov/shared-copilot.git .github/sha
 git submodule update --init --recursive
 ```
 
+For the first clone of a repository that already contains this submodule, use:
+
+```bash
+git clone --recurse-submodules <repository-url>
+```
+
+If cloned without it, run:
+
+```bash
+git submodule update --init --recursive
+```
+
 ### What `git submodule update --init --recursive` does
 
 - **`update`** checks out each submodule to the exact commit recorded in the parent repository.
