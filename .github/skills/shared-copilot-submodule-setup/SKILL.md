@@ -27,12 +27,17 @@ Use this skill when a repository should consume agents, skills, and shared instr
    - `git submodule add https://github.com/martinslavov/shared-copilot.git .github/shared-copilot`
 3. Run:
    - `git submodule update --init --recursive`
-4. Ensure usage policy is documented in the consuming repo:
+4. Wire canonical root discovery paths to the submodule (official wiring step):
+   - `.github/agents` → `.github/shared-copilot/.github/agents`
+   - `.github/skills` → `.github/shared-copilot/.github/skills`
+   - `.github/copilot-instructions.md` → `.github/shared-copilot/.github/copilot-instructions.md`
+   - create links idempotently (replace existing links; if real files/directories exist, ask before removing/replacing).
+5. Ensure usage policy is documented in the consuming repo:
    - shared assets are consumed from `.github/shared-copilot/.github/...`
    - do not duplicate shared agents/skills in the consuming repo
    - changes to shared assets are contributed in `martinslavov/shared-copilot`
-5. If local duplicates of shared assets exist, propose migration/removal and apply only with user confirmation.
-6. Report exactly what changed and which commands were executed.
+6. If local duplicates of shared assets exist, propose migration/removal and apply only with user confirmation.
+7. Report exactly what changed and which commands were executed.
 
 ## Safety and consistency rules
 
@@ -41,9 +46,11 @@ Use this skill when a repository should consume agents, skills, and shared instr
 - Prefer idempotent behavior: if submodule already exists, sync/update instead of re-adding.
 - If an existing submodule uses a different path, keep it and adapt instructions unless the user asks to move it.
 - If policy conflicts exist, surface them explicitly.
+- Do not overwrite non-symlink `.github/agents`, `.github/skills`, or `.github/copilot-instructions.md` without explicit confirmation.
 
 ## Done criteria
 
 - `.gitmodules` contains the `shared-copilot` entry.
 - `git submodule status --recursive` returns a resolved commit for `.github/shared-copilot`.
+- Root discovery paths are wired to the submodule (`.github/agents`, `.github/skills`, `.github/copilot-instructions.md`).
 - Repository documentation includes the shared usage/contribution policy.
